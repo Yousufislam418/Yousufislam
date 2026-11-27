@@ -13,7 +13,6 @@ export default function Message(message){
   progress.style.transition = 'width 8s linear';
   div.appendChild(progress);
 
- setTimeout(()=>{ progress.style.width = '0%'; },80);
  setTimeout(()=>{ div.remove(); },8000);
 
  div.onclick =()=>{ div.remove(); } 
