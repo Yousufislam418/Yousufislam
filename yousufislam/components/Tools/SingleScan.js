@@ -17,8 +17,8 @@ export default function SingleScan() {
  <div>
  <div class="bg-base m-5 p-8 brs-3">
   <div class="d-flex gap-8 items-center p-5 bsw-13"> 
-   <input type="text" id="scannerInput" class="input" placeholder="Scan barcode here" autocomplete="off">
-   <button class="btn-sm btn-danger">Enter</button>
+   <input type="text" id="scannerInput" class="input" placeholder="Scan barcode here" autocomplete="off" autofocus>
+   <button id="inputEnterBtn" class="btn-sm btn-danger">Enter</button>
   </div>
  </div>
  </div>
@@ -36,7 +36,7 @@ export default function SingleScan() {
  <div>
  <div class="m-8 bg-base brs-3">
   <div class="d-flex justify-right mr-20 items-center p-10"> 
-   <button id="startCameraBtn" class="btn-md btn-primary">Start Camera</button>
+   <button id="startCameraBtn" class="btn-sm btn-primary">Start Camera</button>
   </div>
  </div>
  </div> 
@@ -58,7 +58,7 @@ export default function SingleScan() {
  <div>
  <div class="m-8 bg-base brs-3">
   <div class="d-flex gap-20 justify-space-evenly items-center p-10"> 
-  <button id="clearAllBtn" class="btn-md btn-danger">Clear</button>
+  <button id="clearAllBtn" class="d-none btn-md btn-danger">Clear</button>
   </div>
  </div>
  </div>
@@ -73,38 +73,37 @@ export default function SingleScan() {
 
 //===========================================>
 export function SingleScanEvent() { 
-const STORAGE_KEY = "singleBarcodes";
-
-let stream = null;
-let detector = null;
-let scanning = false;
-let lastScanTime = 0;
+ let stream = null;
+ let detector = null;
+ let scanning = false;
+ let lastScanTime = 0;
 
 // Elements
-const videoLoad = document.getElementById("videoLoad");
-const startCameraBtn = document.getElementById("startCameraBtn");
-const copyAllBtn = document.getElementById("copyAllBtn");
-const clearAllBtn = document.getElementById("clearAllBtn");
-const scannerInput = document.getElementById("scannerInput");
+ const videoLoad = document.getElementById("videoLoad");
+ const startCameraBtn = document.getElementById("startCameraBtn");
+ const copyAllBtn = document.getElementById("copyAllBtn");
+ const clearAllBtn = document.getElementById("clearAllBtn");
+ const scannerInput = document.getElementById("scannerInput");
+ const inputEnterBtn = document.getElementById("inputEnterBtn");
 
 // Load existing data
-let barcodes = JSON.parse(
-  localStorage.getItem(STORAGE_KEY) || "[]"
-);
-
+ let barcodes = JSON.parse(localStorage.getItem("SingleScan") || "[]");
 // Save data
 function saveData() {
-  localStorage.setItem(
-    STORAGE_KEY,
-    JSON.stringify(barcodes)
-  );
+ localStorage.setItem("SingleScan", JSON.stringify(barcodes));
 } 
 
 // Display all data
 function displayData() {
-  const barcodeList = document.getElementById("barcodeList"); 
+ const barcodeList = document.getElementById("barcodeList"); 
  document.getElementById('barcodeLength').innerHTML = 
   `Total items : <span class="bg-red clr-yellow px-20 b-2 bc-white brs-3">${barcodes.length}</span>`;
+ 
+ if(barcodes.length) {
+  clearAllBtn.style.display = 'block';
+ }else{
+  clearAllBtn.style.display = 'none';
+ }
 
   barcodeList.innerHTML = "";
 
@@ -138,7 +137,7 @@ function addBarcode(value) {
 
   // Duplicate check
  if (barcodes.includes(value)) { 
-   MessageTime('Already Added '+ value);
+   MessageTime('Already Added: '+ value);
     return false;
   }
 
@@ -175,10 +174,20 @@ clearAllBtn.addEventListener("click", () => {
 
 // Scanner device support
 scannerInput.addEventListener("keydown", (e) => {
-  if (e.key === "Enter") {
-    addBarcode(scannerInput.value);
-    scannerInput.value = "";
-  }
+ if (e.key === "Enter") {
+  addBarcode(scannerInput.value);
+  scannerInput.value = "";
+ }
+});
+
+// Enter Btn Action
+inputEnterBtn.addEventListener("click", () => {
+ if (!scannerInput.value) {
+   MessageTime('Empty');
+ } else {
+   addBarcode(scannerInput.value);
+   scannerInput.value = "";
+ }
 });
 
 // Start Camera
@@ -207,7 +216,7 @@ startCameraBtn.addEventListener("click", async () => {
    video.autoplay = true;
    video.playsInline = true;
    video.muted = true;
-   video.classList.add('wp-100','h-230','object-fit-cover');
+   video.classList.add('wp-100','h-280','object-fit-cover');
 
    videoLoad.innerHTML = "";
    videoLoad.appendChild(video);

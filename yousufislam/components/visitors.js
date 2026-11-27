@@ -10,7 +10,7 @@ export default function Visitors(){
     <div class="d-flex items-center">
      <span class="fs-25">Total Likes:</span>
      <span id="like-data-display" class="fs-50 clr-8 fw-bold ml-10">0</span>
-     <img id="visitor-like-id" class="w-35 cursor-pointer d-none active ml-20" src="${likeIcon}">
+     <img id="visitor-like-id" class="w-35 cursor-pointer active ml-20" src="${likeIcon}">
     </div>
    </div>
   </div>
