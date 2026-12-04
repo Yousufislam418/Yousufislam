@@ -27,6 +27,10 @@ export function EventHandler() {
   BarcodeGenerateEvent();
  };
  
+ document.getElementById('qrcodeImg').onclick = ()=> {
+  Tools(QRCodeGenerate());
+ };
+ 
  document.getElementById('singleScanImg').onclick = ()=> {
   Tools(SingleScan());
   SingleScanEvent();
@@ -39,33 +43,3 @@ export function EventHandler() {
  
  } 
  
-
- 
-
-// -------------------------------------------------------------------------->
-// document.addEventListener('DOMContentLoaded',()=>{
-
-// // Barcode generate
-//  document.getElementById('barcodeImg').onclick =()=>{ 
-//   GenerateDataLoad(BarcodeGenerate());
-//   };
-// // QR Code generate
-//  document.getElementById('qrcodeImg').onclick =()=>{
-//   GenerateDataLoad(QRCodeGenerate());
-//   };
-// // QR Code generate
-// //  document.getElementById('singleScanImg').onclick =()=>{
-// //   GenerateDataLoad(SingleScan());
-// //   };
-
-
-// // Tools image Click handler to Generate data Load into Tools HTML Page
-//  function GenerateDataLoad(eve){
-//  const section = document.createElement('section');
-//  section.classList.add('bg-white','absolute','top-0','w-100-pr','h-100-pr');
-//  section.innerHTML = eve;
-//  document.body.appendChild(section);
-// }
- 
- 
-// }); // DOM end

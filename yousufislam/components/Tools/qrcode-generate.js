@@ -1,5 +1,33 @@
 
+
 export default function QRCodeGenerate(){ 
+
+//==============================>
+ document.body.insertAdjacentHTML("afterbegin",` 
+ <section id="qrcodeGenerateSection" class="pos-absolute wp-100 min-hp-100 left-0 top-0 bg-0">
+ <div class="m-10">
+ <div class="d-flex bg-base gap-20 items-center p-10 brs-10">
+  <h2 class="clr-blue m-0 p-3 fs-25">QR code generator</h2>    
+  <a href="" class="btn-sm td-none">Back</a>
+ </div>
+ <!----------------------------->
+  <div class="bg-base d-flex items-center p-10 gap-13 brs-10 mt-3">
+   <input type="text" id="qrcodeInput" class="input max-w-300" placeholder="Enter qrcode text" autofocus>   
+   <input type="button" class="btn-sm btn-primary" onclick="makeQR()" value="Generate">   
+  </div>
+ <!----------------------------->
+  <div class="d-flex justify-center bg-base mt-3 p-30 brs-10">
+  <div class="text-center">
+   <div id="qrcode" class="d-flex justify-center p-10 b-3 bc-aqua brs-8"></div>
+   <h3 class="m-10 clr-navy bsw-8 ls-1 brs-20 p-8 fs-25" id="qrcodeText"></h3>
+  </div>
+  </div>
+
+  </div>
+ </section>`);
+//==============================>
+
+
 
  window.makeQR = function() {
   const inputValue = document.getElementById('qrcodeInput').value;
@@ -19,22 +47,7 @@ export default function QRCodeGenerate(){
 );  
 } // makeQR function end
   
- return(`
- <div class="text-center mt-20">
-  <a href="" class="absolute bg-black p-3 radius-3 top-8 right-8">❌</a>
-  <h2 class="blue fs-30">QR code generator</h2>    
- <!----------------------------->
-  <div class="m-12">
-   <input type="text" id="qrcodeInput" class="input text-center" placeholder="Enter qrcode text" autofocus>   
-   <input type="button" class="btn-sm mt-15" onclick="makeQR()" value="Generate">   
-  </div>
- <!----------------------------->
-  <div class="mt-50 center">
-    <div id="qrcode"></div>
-  </div>
-   <p class="mt-10 fs-20 bold-600" id="qrcodeText"></p>
-  </div>
- `);
+
 
 
 } // QRCode Generate function end
