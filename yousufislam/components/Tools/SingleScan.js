@@ -57,7 +57,7 @@ export default function SingleScan() {
 <!--- Part 6️⃣ ---> 
  <div>
  <div class="m-8 bg-base brs-3">
-  <div class="d-flex gap-20 justify-space-evenly items-center p-10"> 
+  <div class="d-flex gap-20 justify-right items-center p-10"> 
   <button id="clearAllBtn" class="btn-md btn-danger">Clear</button>
   </div>
  </div>
